@@ -1,0 +1,128 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>هدية رأس السنة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14102e;--plum:#3a1746;--gold:#f2cc7b;--rose:#e8577e;--paper:#fff6ec;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;background:linear-gradient(var(--night),var(--plum)) fixed;color:var(--paper);font-family:Amiri,serif;text-align:center;direction:rtl}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 20px}
+h1{font:700 clamp(2.4rem,11vw,4.4rem)/1.5 'Aref Ruqaa',serif;color:var(--gold)}
+p{font-size:1.3rem;line-height:2.1;max-width:32ch}
+button{font:700 1.15rem Amiri,serif;cursor:pointer;border:0;background:none;color:var(--paper)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.gift{display:flex;flex-direction:column;align-items:center;gap:18px}
+.gift svg{width:170px;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.08) rotate(-2deg)}}
+article{display:flex;flex-direction:column;align-items:center;gap:26px;animation:rise 1.2s ease}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.letter{border-block:1px solid #f2cc7b66;padding:24px 4px;display:grid;gap:14px}
+.count{font-size:1.15rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.love{background:var(--rose);border-radius:99px;padding:12px 30px}
+.music{font-size:1rem;opacity:.8}
+.heart{position:fixed;bottom:-40px;color:var(--rose);animation:up 5s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.heart{display:none}}
+</style>
+
+
+<canvas id="sky"></canvas>
+<main dir="rtl" lang="ar">
+  <button class="gift" id="open">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="18" y="52" width="84" height="58" rx="4" fill="#e8577e"/>
+      <rect x="12" y="38" width="96" height="20" rx="4" fill="#f27496"/>
+      <rect x="52" y="38" width="16" height="72" fill="#f2cc7b"/>
+      <path d="M60 38C40 36 28 24 36 16s22 4 24 22c2-18 16-30 24-22s-4 20-24 22z" fill="none" stroke="#f2cc7b" stroke-width="7" stroke-linejoin="round"/>
+    </svg>
+    <span>لديكِ هدية يا حبيبتي<br>اضغطي لفتحها</span>
+  </button>
+
+  <article id="card" hidden>
+    <h1>كل عام وأنتِ حبيبتي</h1>
+    <div class="letter">
+      <p id="name">زوجتي الغالية،</p>
+      <p>تمضي سنة وتأتي سنة، وأنتِ أجمل ما فيهما.</p>
+      <p>شكرًا على ابتسامتك التي تضيء بيتنا، وعلى صبرك وحنانك، وعلى أنكِ كنتِ وطني كلما تعبت.</p>
+      <p>أمنيتي في العام الجديد أن أراكِ سعيدة، وأن تبقى يدك في يدي عمرًا كاملًا.</p>
+      <p>أحبكِ، اليوم أكثر من الأمس.<br>زوجك العاشق ❤</p>
+    </div>
+    <div class="count" id="count"></div>
+    <button class="love" id="love">أرسلي لي قلبًا ❤</button>
+    <button class="music" id="music">إيقاف الموسيقى</button>
+  </article>
+</main>
+<audio id="song" src="gift.mp3" loop preload="auto"></audio>
+
+<script>
+// ضع اسم زوجتك بين علامتي التنصيص
+const WIFE = "";
+const $ = id => document.getElementById(id);
+if (WIFE) $('name').textContent = 'حبيبتي ' + WIFE + '،';
+
+const song = $('song');
+const label = () => $('music').textContent = song.paused ? 'تشغيل الموسيقى' : 'إيقاف الموسيقى';
+song.onplay = song.onpause = label;
+const play = () => song.play().catch(label);
+
+$('open').onclick = () => {
+  play(); $('open').hidden = true; $('card').hidden = false;
+  label(); hearts(14); for (let i = 0; i < 4; i++) setTimeout(burst, i * 350);
+  setInterval(burst, 1600);
+};
+$('music').onclick = () => song.paused ? play() : song.pause();
+$('love').onclick = () => hearts(18);
+
+function hearts(n){
+  for (let i = 0; i < n; i++){
+    const h = document.createElement('span');
+    h.className = 'heart'; h.textContent = '❤';
+    h.style.left = Math.random()*92 + '%';
+    h.style.fontSize = 14 + Math.random()*24 + 'px';
+    h.style.animationDelay = Math.random() + 's';
+    document.body.append(h); setTimeout(() => h.remove(), 6500);
+  }
+}
+
+const target = new Date(2027, 0, 1);
+function tick(){
+  const s = Math.floor((target - new Date())/1000);
+  $('count').textContent = s > 0
+    ? `يبدأ عامنا الجديد بعد ${Math.floor(s/86400) ? Math.floor(s/86400)+' يوم و ' : ''}${Math.floor(s/3600)%24} ساعة و ${Math.floor(s/60)%60} دقيقة و ${s%60} ثانية`
+    : 'سنة 2027 سعيدة يا عمري ✨';
+}
+tick(); setInterval(tick, 1000);
+
+const c = $('sky'), x = c.getContext('2d');
+let dots = [];
+const size = () => { c.width = innerWidth; c.height = innerHeight; };
+size(); addEventListener('resize', size);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(){
+  if (calm || document.hidden) return;
+  const cx = c.width*(.1+Math.random()*.8), cy = c.height*(.08+Math.random()*.45);
+  const color = ['#f2cc7b','#e8577e','#fff6ec','#b9a4ff'][Math.random()*4|0];
+  for (let i = 0; i < 46; i++){
+    const a = i/46*Math.PI*2, v = 1+Math.random()*2.4;
+    dots.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,color});
+  }
+}
+const stars = Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*1.4+.3]);
+(function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  x.fillStyle = '#fff6ec'; x.globalAlpha = .5;
+  for (const [a,b,r] of stars){ x.beginPath(); x.arc(a*c.width,b*c.height,r,0,7); x.fill(); }
+  dots = dots.filter(d => d.life > 0);
+  for (const d of dots){
+    d.x += d.vx; d.y += d.vy; d.vy += .025; d.life -= .012;
+    x.globalAlpha = Math.max(d.life,0); x.fillStyle = d.color;
+    x.beginPath(); x.arc(d.x,d.y,2,0,7); x.fill();
+  }
+  x.globalAlpha = 1; requestAnimationFrame(draw);
+})();
+</script>
+
+
+
+</body></html>
